@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "default",
+  "seed": 1,
+  "ticks": 100000,
+  "recording": { "keyframeInterval": 500, "statsInterval": 50 },
+  "randomEvents": {
+    "startTick": 30000,
+    "endTick": 100000,
+    "meanIntervalTicks": 15000,
+    "kinds": ["temperatureShift", "famine", "regionWipe"],
+    "severity": [0.3, 1.0]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "ikimono-sim",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:wasm && npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p src/contract && tsc -p src/reference && tsc -p src/engine && tsc -p src/replay && tsc -p src/viewer && tsc -p e2e",
+    "typecheck:contract": "tsc -p src/contract && tsc -p src/reference",
+    "typecheck:replay": "tsc -p src/replay",
+    "typecheck:viewer": "tsc -p src/viewer",
+    "e2e:replay": "node e2e/replay.ts",
+    "e2e:viewer": "node e2e/viewer.ts",
+    "e2e:evolution": "cargo run --release -p sim-core --example evolution -- scenarios/default.json",
+    "typecheck:engine": "tsc -p src/engine",
+    "build:wasm": "node scripts/build-wasm.ts",
+    "check:dummy": "cargo run --release -p dummy --example determinism -- scenarios/smoke.json",
+    "check:sim": "cargo run --release -p sim-core --example determinism -- scenarios/smoke.json",
+    "sim": "cargo run --release -p sim-cli --",
+    "check:session": "cargo run --release -q -p dummy --example session_roundtrip -- scenarios/smoke.json && node e2e/contract-session.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "playwright": "1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

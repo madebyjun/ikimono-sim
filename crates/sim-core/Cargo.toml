@@ -1,0 +1,8 @@
+[package]
+name = "sim-core"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+contract = { workspace = true }

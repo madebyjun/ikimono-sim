@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "smoke",
+  "seed": 1,
+  "ticks": 3000,
+  "recording": { "keyframeInterval": 500, "statsInterval": 50 },
+  "params": { "rescueUntilTick": 1000 },
+  "events": [
+    { "kind": "temperatureShift", "atTick": 800, "delta": -8, "rampTicks": 100, "durationTicks": 600 },
+    { "kind": "famine", "atTick": 1500, "durationTicks": 300, "foodGrowthMultiplier": 0.2 },
+    { "kind": "regionWipe", "atTick": 2200, "x": 600, "y": 400, "radius": 200 }
+  ]
+}

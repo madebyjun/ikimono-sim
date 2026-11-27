@@ -1,0 +1,22 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+contract = { path = "crates/contract" }
+dummy = { path = "crates/dummy" }
+sim-core = { path = "crates/sim-core" }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.149", features = ["float_roundtrip"] }
+wasm-bindgen = "=0.2.128"
+js-sys = "0.3.105"
+rayon = "1.12.0"
+flate2 = "1.1.9"
+
+[profile.release]
+debug = 1

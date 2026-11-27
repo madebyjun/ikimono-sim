@@ -1,0 +1,21 @@
+[package]
+name = "sim-wasm"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+contract = { workspace = true }
+dummy = { workspace = true }
+sim-core = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+
+[features]
+default = ["real"]
+real = ["dep:sim-core"]
