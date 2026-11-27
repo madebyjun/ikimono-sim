@@ -247,7 +247,20 @@ impl World {
         inputs[8] = c.energy / self.max_energy(c);
         inputs[9] = ((here - c.gene(Trait::OptimalTemp)) / tolerance).clamp(-1.0, 1.0);
         inputs[10] = ((ahead - here) / tolerance).clamp(-1.0, 1.0);
+        let mask = self.tuning.lesion_inputs as u32;
+        if mask != 0 && lesioned(c) {
+            for (k, v) in inputs.iter_mut().enumerate() {
+                if mask >> k & 1 == 1 {
+                    *v = 0.0;
+                }
+            }
+        }
         inputs
+    }
+
+    fn brain(&self, c: &Creature, inputs: &[f64; N_IN]) -> ([f64; BRAIN_HIDDEN], [f64; N_OUT]) {
+        let (hidden, outputs) = think(&c.genome, inputs);
+        if self.tuning.lesion_outputs != 0.0 && lesioned(c) { (hidden, [0.0; N_OUT]) } else { (hidden, outputs) }
     }
 
     fn nearest_by_scan(&self, st: &State, i: usize) -> Option<usize> {
@@ -407,6 +420,11 @@ impl World {
     }
 }
 
+// Why not lesion a randomly drawn half: a per-creature flag would have to live in the snapshot, while id parity is fixed for life and unrelated to traits or place.
+fn lesioned(c: &Creature) -> bool {
+    c.id % 2 == 1
+}
+
 fn accepts(a: &Creature, b: &Creature) -> bool {
     let diff = hue_diff(a.genome[Trait::Hue.gene()], b.genome[Trait::Hue.gene()]) as f64;
     diff <= 1.0 - a.gene(Trait::MatePickiness) && diff <= 1.0 - b.gene(Trait::MatePickiness)
@@ -438,7 +456,7 @@ impl Engine {
                 let dy = torus_delta(o.y - c.y, w.params.world_height);
                 dx * dx + dy * dy
             });
-            self.outputs.push(think(&c.genome, &w.inputs(st, i, other, t_global)).1);
+            self.outputs.push(w.brain(c, &w.inputs(st, i, other, t_global)).1);
         }
     }
 
@@ -942,7 +960,7 @@ impl SimEngine for Engine {
         let t_global = w.temperature_global(s.tick);
         // Why not the step's spatial grid: it is scratch space that only step may rebuild, and observers take &self.
         let inputs = w.inputs(s, i, w.nearest_by_scan(s, i), t_global);
-        let (hidden, outputs) = think(&c.genome, &inputs);
+        let (hidden, outputs) = w.brain(c, &inputs);
         Some(CreatureInspection {
             tick: s.tick,
             id: c.id,

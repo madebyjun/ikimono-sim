@@ -124,6 +124,8 @@ CARGO_TARGET_DIR=target/a npm run e2e:evolution    # 進化の確認 → e2e/out
 | eventFamineDurationMin / Max | 500 / 2000 | 乱数の famine の durationTicks |
 | eventFamineDepth | 0.5 | 乱数の famine の深さ（倍率 = 1 − 深さ × severity） |
 | eventWipeRadiusMax | 0.45 | 乱数の regionWipe の最大半径 ÷ 世界の短辺 |
+| lesionInputs | 0 | id が奇数の個体の脳で 0 にする入力。`BRAIN_INPUTS` の番号 i ごとに 2^i を足した値。切除実験用 |
+| lesionOutputs | 0 | 0 でなければ、id が奇数の個体の脳の出力を 0 にする。切除実験用 |
 
 ## examples/evolution
 
@@ -148,3 +150,15 @@ CARGO_TARGET_DIR=target/a cargo run --release -p sim-core --example evolution --
   - `patchFocusImproved`：開始の窓（最初の 2000 tick。全体の 1/10 が上限）より、進化後の窓の `patchFocus` が高い。進化後の窓は、予定されたイベントがあれば最初のイベントの直前（長さは全体の 1/10）、なければ最後の 1/10。最後の窓の値も `foraging.end` に残す
   - `traitsNotPinned`：diet と hue（環状）を除く形質の平均が、どれも範囲の両端 5% の外にある
   - `intakePerCapitaImproved` と `searchEfficiencyImproved` は記録するだけで、判定には使わない。環境収容力に達すると個体あたりの摂食量は代謝と釣り合う値に落ち着き、開始時は餌が余っていて満腹で頭打ちになるので、どちらも採餌のうまさだけを表さない
+
+## examples/knockout
+
+[docs/knockout.md](../../docs/knockout.md) の切除実験。
+
+```bash
+npm run experiment:knockout
+CARGO_TARGET_DIR=target/a cargo run --release -p sim-core --example knockout -- <scenario.json> \
+  [--seeds 1-12] [--split 30000] [--window 500] [--out-dir dir] [--tag name] [--jobs N]
+```
+
+- 出力は `knockout-<tag>-summary.json`。腕ごとの符号検定と判定、seed ごと・腕ごとの両半分の生存数と子の数。同じ入力ならバイト単位で同じになる

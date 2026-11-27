@@ -65,4 +65,6 @@ tuning! {
     event_famine_duration_max: "eventFamineDurationMax" = 2000.0,
     event_famine_depth: "eventFamineDepth" = 0.5,
     event_wipe_radius_max: "eventWipeRadiusMax" = 0.45,
+    lesion_inputs: "lesionInputs" = 0.0,
+    lesion_outputs: "lesionOutputs" = 0.0,
 }

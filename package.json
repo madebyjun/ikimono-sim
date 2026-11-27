@@ -17,6 +17,7 @@
     "e2e:replay": "node e2e/replay.ts",
     "e2e:viewer": "node e2e/viewer.ts",
     "e2e:evolution": "cargo run --release -p sim-core --example evolution -- scenarios/default.json",
+    "experiment:knockout": "cargo run --release -p sim-core --example knockout -- scenarios/default.json",
     "typecheck:engine": "tsc -p src/engine",
     "build:wasm": "node scripts/build-wasm.ts",
     "check:dummy": "cargo run --release -p dummy --example determinism -- scenarios/smoke.json",
