@@ -1,4 +1,5 @@
 import type { RenderFrame, ScheduledEvent } from '../contract/sim.ts';
+import { latitudeOffset } from '../contract/events.ts';
 import { EVENT_COLOR } from './labels.ts';
 
 export interface Selection {
@@ -30,7 +31,7 @@ export function indexOfId(frame: RenderFrame, id: number): number {
 }
 
 export function temperatureAt(frame: RenderFrame, y: number, worldHeight: number): number {
-  return frame.temperatureGlobal + frame.latitudeGradient * (y / worldHeight - 0.5);
+  return frame.temperatureGlobal + latitudeOffset(frame.latitudeGradient, y, worldHeight);
 }
 
 export class WorldView {

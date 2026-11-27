@@ -19,7 +19,8 @@
 - 餌は `foodCellSize` 四方のセルの格子。各セルに肥沃度（seed から作った滑らかなノイズ）があり、餌はロジスティックに生え直す
   - 肥沃度に偏りがあるので餌場ができ、探す能力に差がつく
   - 生える量の合計が、個体数の上限（環境収容力）を決める
-- 温度：`T(x, y, t) = Tglobal(t) + latitudeGradient × (y / worldHeight − 0.5)`
+- 温度：`T(x, y, t) = Tglobal(t) + latitudeGradient × (0.5 − |2y / worldHeight − 1|)`
+  - 上下の端（y = 0 と y = worldHeight。トーラスなのでつながっている）が最も寒く、中央の行が最も暖かい。その差が `latitudeGradient`。つながる端どうしが同じ温度なので、折り返しで温度が飛ばない
   - `Tglobal(t) = baseTemperature + 季節（振幅 seasonAmplitude、周期 seasonPeriodTicks の三角波）+ 進行中のイベントによる補正`
   - 緯度による勾配があるので、寒冷化が起きても暖かい側に逃げ場（レフュジア）が残る
 

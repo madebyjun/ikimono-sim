@@ -24,7 +24,7 @@ CARGO_TARGET_DIR=target/a npm run e2e:evolution    # 進化の確認 → e2e/out
 - 肥沃度：周期境界の値ノイズ 2 オクターブ（格子の間隔は `fertilityScale` とその半分）。ノイズの値の分位点 `fertilityLow`〜`fertilityHigh` を 0〜1 に滑らかに写し、下限 `fertilityFloor` を足す。分位点で切るので、肥沃な面積の割合は seed によらずほぼ一定になる
 - セルの餌の上限：`foodMaxPerCell × 肥沃度`
 - 再生：`Δ = foodGrowthRate × 飢饉の倍率 × (餌 + foodSeed × 上限) × (1 − 餌 / 上限)`。`foodSeed` があるので、食べ尽くされたセルや壊滅したセルも生え直す
-- 温度の継ぎ目：y = 0 と y = worldHeight はつながっているので、そこに `latitudeGradient` ぶんの段差がある。`tempAhead` は折り返した先の実際の温度を見る
+- 温度：`contract::events::latitude_offset`（design.md の式）。`tempAhead` は折り返した先の温度を見る
 
 ### 体とエネルギー
 

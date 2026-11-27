@@ -22,7 +22,7 @@ import {
   type TickStats,
   type TraitName,
 } from '../contract/sim.ts';
-import { eventEndTick, seasonOffsetAt, temperatureOffsetAt } from '../contract/events.ts';
+import { eventEndTick, latitudeOffset, seasonOffsetAt, temperatureOffsetAt } from '../contract/events.ts';
 
 const DUMMY_PARAMS: SimParams = {
   worldWidth: 1200,
@@ -241,7 +241,7 @@ export const createDummySim: SimFactory = (scenario: Scenario): Sim => {
       s.food[cell] = s.food[cell]! - bite;
       s.totalFoodEaten += bite;
       const size = c.genome[traitIndex('size')]!;
-      const tempHere = tGlobal + params.latitudeGradient * (c.y / params.worldHeight - 0.5);
+      const tempHere = tGlobal + latitudeOffset(params.latitudeGradient, c.y, params.worldHeight);
       const stress = Math.abs(tempHere - c.genome[traitIndex('optimalTemp')]!) / c.genome[traitIndex('tempTolerance')]!;
       c.energy = Math.min(maxEnergyOf(c), c.energy + bite * 4 - 0.01 * size * size * (1 + speed * speed) * 0.1 - 0.02 * stress);
       c.age += 1;
@@ -473,7 +473,7 @@ export const createDummySim: SimFactory = (scenario: Scenario): Sim => {
       maxEnergy: maxEnergyOf(c),
       age: c.age,
       mature: c.age >= params.maturityAge,
-      temperatureHere: temperatureGlobal(state.tick) + params.latitudeGradient * (c.y / params.worldHeight - 0.5),
+      temperatureHere: temperatureGlobal(state.tick) + latitudeOffset(params.latitudeGradient, c.y, params.worldHeight),
       traits: traitValues(c),
       genome: c.genome.slice(),
       brain: {

@@ -27,3 +27,7 @@ export function seasonOffsetAt(amplitude: number, periodTicks: number, tick: num
   const phase = (tick % periodTicks) / periodTicks;
   return amplitude * (1 - 4 * Math.abs(phase - 0.5));
 }
+
+export function latitudeOffset(latitudeGradient: number, y: number, worldHeight: number): number {
+  return latitudeGradient * (0.5 - Math.abs((2 * y) / worldHeight - 1));
+}

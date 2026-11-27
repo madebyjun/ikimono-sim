@@ -1,5 +1,5 @@
 use contract::bytes::{ByteReader, ByteWriter};
-use contract::events::{event_end_tick, is_active, season_offset_at, temperature_offset_at};
+use contract::events::{event_end_tick, is_active, latitude_offset, season_offset_at, temperature_offset_at};
 use contract::genome::{hue_diff, Genome, Trait, BRAIN_HIDDEN, GENOME_LENGTH, N_IN, N_OUT, W1_OFFSET};
 use contract::rng::Rng;
 use contract::{
@@ -254,7 +254,7 @@ impl SimEngine for DummyEngine {
             let bite = s.food[cell].min(0.5);
             s.food[cell] -= bite;
             s.total_food_eaten += bite;
-            let temp_here = t_global + p.latitude_gradient * (c.y / p.world_height - 0.5);
+            let temp_here = t_global + latitude_offset(p.latitude_gradient, c.y, p.world_height);
             let stress = (temp_here - c.genome[Trait::OptimalTemp.gene()] as f64).abs() / c.genome[Trait::TempTolerance.gene()] as f64;
             let size = c.size();
             c.energy = c.max_energy().min(c.energy + bite * 4.0 - 0.01 * size * size * (1.0 + speed * speed) * 0.1 - 0.02 * stress);
@@ -514,7 +514,7 @@ impl SimEngine for DummyEngine {
             age: c.age,
             mature: c.age >= self.params.maturity_age,
             temperature_here: self.temperature_global(self.state.tick)
-                + self.params.latitude_gradient * (c.y / self.params.world_height - 0.5),
+                + latitude_offset(self.params.latitude_gradient, c.y, self.params.world_height),
             traits: Trait::ALL.iter().map(|t| (t.name().to_string(), c.genome[t.gene()])).collect(),
             genome: c.genome.to_vec(),
             brain: BrainActivity { inputs: vec![0.0; N_IN], hidden: vec![0.0; BRAIN_HIDDEN], outputs: vec![0.0; N_OUT] },

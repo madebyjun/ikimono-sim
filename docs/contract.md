@@ -73,7 +73,7 @@ scenarios, docs   リード
   - `w1[h][i] = genome[W1_OFFSET + h * N_IN + i]`、`b1[h] = genome[B1_OFFSET + h]`
   - `w2[o][h] = genome[W2_OFFSET + o * BRAIN_HIDDEN + h]`、`b2[o] = genome[B2_OFFSET + o]`
   - `hidden[h] = softsign(b1[h] + Σ_i w1[h][i] × inputs[i])`、`outputs[o] = softsign(b2[o] + Σ_h w2[o][h] × hidden[h])`
-- 温度の場：`T(y) = temperatureGlobal + latitudeGradient × (y / worldHeight − 0.5)`。RenderFrame は世界の大きさを持たないので、`worldHeight` は `meta.params` から取る
+- 温度の場：`T(y) = temperatureGlobal + latitudeGradient × (0.5 − |2y / worldHeight − 1|)`。式は Rust の `contract::events::latitude_offset` と TS の `latitudeOffset`（`src/contract/events.ts`）の一か所に置き、エンジンもビューアもそれを呼ぶ。RenderFrame は世界の大きさを持たないので、`worldHeight` は `meta.params` から取る
 - `tuning`（シナリオの自由な数値）のキーと意味は、A が `crates/sim-core/README.md` に書く。params にないコスト係数などを、シナリオから調整できるようにするためのもの
 
 ## TS との境界（B）

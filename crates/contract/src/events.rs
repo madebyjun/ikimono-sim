@@ -43,3 +43,7 @@ pub fn season_offset_at(amplitude: f64, period_ticks: u32, tick: u32) -> f64 {
     let phase = (tick % period_ticks) as f64 / period_ticks as f64;
     amplitude * (1.0 - 4.0 * (phase - 0.5).abs())
 }
+
+pub fn latitude_offset(latitude_gradient: f64, y: f64, world_height: f64) -> f64 {
+    latitude_gradient * (0.5 - (2.0 * y / world_height - 1.0).abs())
+}

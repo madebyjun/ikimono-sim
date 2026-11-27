@@ -3,7 +3,7 @@ pub mod tuning;
 mod world;
 
 use contract::bytes::{ByteReader, ByteWriter};
-use contract::events::{is_active, season_offset_at, temperature_offset_at};
+use contract::events::{is_active, latitude_offset, season_offset_at, temperature_offset_at};
 use contract::genome::{
     hue_diff, softsign, Genome, Trait, B1_OFFSET, B2_OFFSET, BRAIN_HIDDEN, GENOME_LENGTH, N_IN, N_OUT, W1_OFFSET, W2_OFFSET,
 };
@@ -161,7 +161,7 @@ impl World {
     }
 
     fn temperature_at(&self, t_global: f64, y: f64) -> f64 {
-        t_global + self.params.latitude_gradient * (y / self.params.world_height - 0.5)
+        t_global + latitude_offset(self.params.latitude_gradient, y, self.params.world_height)
     }
 
     fn max_energy(&self, c: &Creature) -> f64 {
