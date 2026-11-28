@@ -23,4 +23,6 @@ npm run sim -- batch scenarios/extinction-demo.json --seeds 101-124
 
 - 前の値（−15℃、× 0.1、半径 350）では、寒冷化と壊滅はどの seed も生き残り、飢饉ではどの seed も始まって 500 tick 以内に全個体が餓死した。餌の再生が 1 割では、餌場を食べ尽くしたあと、どの個体も代謝をまかなえない
 - 境目の強さでは、同じ seed でも、イベントを 1 tick ずらすだけで生死が入れ替わる
-- イベント直前の多様性（diversity）は、生き残った seed と全滅した seed でほとんど変わらなかった。壊滅だけは、生き残った seed のほうが低かった。寒冷化では、tempTolerance の平均が高い seed が生き残りやすかった（seed 1〜24 で、生き残った seed は 8.1、全滅した seed は 6.8）
+- イベント直前の多様性（diversity）は、寒冷化と飢饉では、生き残った seed と全滅した seed でほとんど変わらなかった。壊滅では生き残った seed のほうが低かったが、全滅したのは 3 seed と 2 seed だけなので、偶然と区別できない
+- 寒冷化では、tempTolerance の平均が高い seed が生き残りやすかった。生き残った seed と全滅した seed の平均は、seed 1〜24 で 8.1 と 6.8、seed 101〜124 で 7.8 と 6.7
+- ビューアで見るなら、seed 1 は最後まで生き残り、seed 3 は寒冷化で、seed 13 は飢饉で、seed 10 は壊滅で全滅する（`?scenario=extinction-demo&sim=real&seed=3`）
