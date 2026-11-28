@@ -6,6 +6,7 @@
 - 契約とルール：[docs/contract.md](docs/contract.md)
 - 進化モデルの細部と tuning：[crates/sim-core/README.md](crates/sim-core/README.md)
 - 脳の切除実験：[docs/knockout.md](docs/knockout.md)
+- シナリオと extinction-demo の強さの決め方：[scenarios/README.md](scenarios/README.md)
 
 ## ビューア
 

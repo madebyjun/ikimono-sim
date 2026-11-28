@@ -5,8 +5,8 @@
   "ticks": 100000,
   "recording": { "keyframeInterval": 500, "statsInterval": 50 },
   "events": [
-    { "kind": "temperatureShift", "atTick": 40000, "delta": -15, "rampTicks": 200, "durationTicks": 8000 },
-    { "kind": "famine", "atTick": 70000, "durationTicks": 3000, "foodGrowthMultiplier": 0.1 },
-    { "kind": "regionWipe", "atTick": 85000, "x": 600, "y": 400, "radius": 350 }
+    { "kind": "temperatureShift", "atTick": 40000, "delta": -21, "rampTicks": 200, "durationTicks": 8000 },
+    { "kind": "famine", "atTick": 70000, "durationTicks": 3000, "foodGrowthMultiplier": 0.4 },
+    { "kind": "regionWipe", "atTick": 85000, "x": 600, "y": 400, "radius": 600 }
   ]
 }
